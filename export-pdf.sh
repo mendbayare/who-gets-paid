@@ -10,8 +10,8 @@ for mode in original present; do
   q=export; out=slides.pdf
   [ "$mode" = present ] && q=export\&present && out=slides-present.pdf
   for ((i = 0; i < n; i++)); do
-    chromium --headless --disable-gpu --hide-scrollbars --window-size=1920,1080 \
-      --virtual-time-budget=6000 --screenshot="$tmp/$(printf %02d $i).png" \
+    chromium --headless --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --window-size=1920,1080 \
+      --virtual-time-budget=10000 --screenshot="$tmp/$(printf %02d $i).png" \
       "file://$PWD/index.html?$q#/$i" >/dev/null 2>&1
   done
   magick "$tmp"/*.png -quality 90 "$out"
