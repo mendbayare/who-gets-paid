@@ -88,6 +88,8 @@
   .mobile .tiles { grid-template-columns: 1fr; gap: 0.6em; }
   .mobile .tile { padding: 0.8em; }
   .mobile .tile svg { width: 110px; height: 110px; }
+  .reveal .tile-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 0.5em; }
+  .mobile .reveal .tile-photo { width: 110px; height: 110px; }
   .mobile .tile-num { font-size: 3.4em; line-height: 110px; }
 
   /* 3D: Andes slide + floating beans/leaves behind title & close */
@@ -349,13 +351,13 @@
       <p class="fragment muted" style="margin-top:0.6em">In 2026 prices dropped again.</p>
       <p class="fragment" style="margin-top:1em;font-weight:800">You can't build a life, or a peace plan, on another country's weather.</p>
     </div>
-    <div id="globe3d" class="three-box" style="height:540px" role="img" aria-label="Low-poly globe: drought suns over Brazil and Vietnam, then a coin drops on Colombia."></div>
+    <div id="globe3d" class="three-box" style="height:540px" role="img" aria-label="Low-poly globe: a hot sun, with Brazil and Vietnam dried out brown, then a coin drops on Colombia."></div>
   </div>
   <aside class="notes">
 <p><b>~1 min</b></p>
-<p>SAY: "But why did coffee go up? Brazil and Vietnam, which grow over half of the world's coffee, had bad harvests: drought, too little rain and too much heat." (globe shows hot suns)</p>
+<p>SAY: "But why did coffee go up? Brazil and Vietnam, which grow over half of the world's coffee, had bad harvests: drought, too little rain and too much heat." (globe: hot sun, Brazil and Vietnam dried out)</p>
 <p><b>CLICK 1:</b> "So Colombian farmers had a great year because another country had a bad one." (globe turns to Colombia, coin drops)</p>
-<p><b>CLICK 2:</b> "And in 2026, prices dropped again." (suns fade, coin shrinks)</p>
+<p><b>CLICK 2:</b> "And in 2026, prices dropped again." (sun fades, land recovers, coin shrinks)</p>
 <p><b>CLICK 3:</b> "You can't build a life, or a peace plan, on another country's weather."</p>
 <p>BACKUP: drought and heat in 2024. In 2026 Brazil expects a record harvest; price fell to about $2.39 in June 2026.</p>
   </aside>
@@ -365,11 +367,20 @@
 <section>
   <div class="kicker">so what would help?</div>
   <h2>A system, not luck</h2>
-  <ul>
-    <li class="fragment"><b>Stable prices</b>: a guaranteed minimum price, so one bad year doesn't ruin a farmer</li>
-    <li class="fragment"><b>Keep more value at home</b>: quality coffee sold direct, like <span class="coffee">my cup from El Diviso</span></li>
-    <li class="fragment"><b>Roads and kept promises</b>: so legal crops can reach buyers, and switching is worth it</li>
-  </ul>
+  <div class="tiles">
+    <div class="card tile fragment">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 88H110" stroke="var(--coca)" stroke-width="6" stroke-dasharray="10 8"/><path d="M12 62L30 42L46 72L62 32L78 66L94 46L108 58" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>Stable prices</b><br>a guaranteed minimum</p>
+    </div>
+    <div class="card tile fragment">
+      <img class="tile-photo" src="img/glitch-coffee.jpg" alt="My El Diviso coffee">
+      <p><b>Keep value at home</b><br>named farms like El Diviso earn more</p>
+    </div>
+    <div class="card tile fragment">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 16H74L106 108H14Z" fill="var(--overlay)"/><path d="M60 26V38M60 52V68M60 84V102" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="96" cy="26" r="18" fill="var(--coca)"/><path d="M87 26l6 6 12-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>Roads &amp; kept promises</b><br>so legal crops reach buyers</p>
+    </div>
+  </div>
   <aside class="notes">
 <p><b>~1 min</b></p>
 <p>SAY: "So what would help? A system, not luck."</p>
@@ -700,7 +711,7 @@ function flipBuild(scene, camera) {
   };
 }
 
-/* ---------- slide 10: low-poly globe, drought suns over Brazil + Vietnam, coin on Colombia ---------- */
+/* ---------- slide 10: low-poly globe, drought sun + dry Brazil and Vietnam, coin on Colombia ---------- */
 function globeBuild(scene, camera, redraw) {
   camera.position.set(0, 0, 34);
   camera.lookAt(0, 0, 0);
@@ -734,22 +745,24 @@ function globeBuild(scene, camera, redraw) {
 
   const up = new THREE.Vector3(0, 1, 0);
   const anchor = (lat, lon) => { const g = new THREE.Group(); g.quaternion.setFromUnitVectors(up, toVec(lat, lon)); spin.add(g); return g; };
-  // drought (too little rain + heat): a hot low-poly sun over Brazil and Vietnam
-  const sunMats = [mat({ color: '#f5a623', emissive: '#f5a623', emissiveIntensity: 0.5, transparent: true })];
-  const suns = [];
+  // drought (too little rain + heat): ONE sun in the sky beside the globe (doesn't spin with it),
+  // and dry brown patches on Brazil and Vietnam showing where it hit
+  const sunMats = [mat({ color: '#f5a623', emissive: '#f5a623', emissiveIntensity: 0.5, transparent: true }), mat({ color: '#a0703c', transparent: true })];
+  const sun = new THREE.Group();
+  sun.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.8, 0), sunMats[0]));
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2, dir = new THREE.Vector3(Math.cos(a), Math.sin(a), 0);
+    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.4, 4), sunMats[0]);
+    ray.quaternion.setFromUnitVectors(up, dir);
+    ray.position.copy(dir).multiplyScalar(2.9);
+    sun.add(ray);
+  }
+  sun.position.set(8, 8, 0); // top-right of the globe
+  scene.add(sun);
   [[-12, -50], [14, 108]].forEach(([lat, lon]) => {
-    const g = anchor(lat, lon), sun = new THREE.Group();
-    sun.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 0), sunMats[0]));
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2, dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-      const ray = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.1, 4), sunMats[0]);
-      ray.quaternion.setFromUnitVectors(up, dir);
-      ray.position.copy(dir).multiplyScalar(2);
-      sun.add(ray);
-    }
-    sun.position.y = R + 3.2;
-    g.add(sun);
-    suns.push(sun);
+    const dry = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.15, 7), sunMats[1]);
+    dry.position.y = R + 0.05;
+    anchor(lat, lon).add(dry);
   });
   const colombia = anchor(4.5, -74);
   const pin = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.8, 5), mat({ color: css('--coffee') }));
@@ -771,7 +784,7 @@ function globeBuild(scene, camera, redraw) {
     spin.rotation.y = (-90 - lon) * D2R;
     tilt.rotation.x = lat * D2R;
     // suns spin and pulse; the drought ends when harvests recover and prices drop again (level 2)
-    for (const sun of suns) { sun.rotation.y = t * 0.6; sun.scale.setScalar(1 + Math.sin(t * 3) * 0.06); }
+    sun.rotation.z = t * 0.4; sun.scale.setScalar(1 + Math.sin(t * 3) * 0.05);
     drought += ((level >= 2 ? 0 : 1) - drought) * f;
     sunMats.forEach(m => { m.opacity = drought; });
     // the coin drops on Colombia, then shrinks when prices fall again
@@ -843,7 +856,7 @@ const scenes = {
   flip: slideScene($('flip3d'), flipBuild),
   globe: slideScene($('globe3d'), globeBuild),
 };
-const exportLevel = { globe: 1 }; // PDF frame: Colombia + Brazil drought sun both in view
+const exportLevel = { globe: 1 }; // PDF frame: Colombia + dry Brazil + the sun in view
 const allShown = exporting || document.documentElement.classList.contains('mobile'); // no click steps
 const level = kind => allShown ? exportLevel[kind] ?? 99 : (Reveal.getIndices().f ?? -1) + 1;
 function onSlide(slide) {
