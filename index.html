@@ -90,6 +90,12 @@
   .ps2 canvas { image-rendering: pixelated; }
   #bg3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
   #bg3d.on { opacity: 1; }
+
+  /* phones: one column, 3D under the text */
+  .mobile .split, .mobile .cols, .mobile .andes-grid, .mobile .photo { grid-template-columns: 1fr; }
+  .mobile .three-box, .mobile #andes { height: 380px !important; }
+  .mobile #bg3d.on { opacity: 0.3; }
+  .reveal-scroll .scroll-page, .reveal-scroll .slide-background { background: transparent !important; }
 </style>
 </head>
 <body>
@@ -398,8 +404,12 @@
 <script>
   const exporting = location.search.includes('export');
   if (exporting) document.documentElement.classList.add('export');
+  // phones (portrait): taller, narrower slides + scroll view. ponytail: decided at load, rotate + reload to switch
+  const mobile = !exporting && innerWidth < 700 && innerHeight > innerWidth;
+  if (mobile) document.documentElement.classList.add('mobile');
   Reveal.initialize({
-    width: 1280, height: 720, margin: 0.06,
+    width: mobile ? 600 : 1280, height: mobile ? 1100 : 720, margin: mobile ? 0.04 : 0.06,
+    ...(mobile && { view: 'scroll', scrollLayout: 'compact' }),
     hash: true, transition: exporting ? 'none' : 'fade',
     controls: !exporting, progress: !exporting,
     plugins: [RevealNotes]
@@ -755,7 +765,8 @@ function floatersScene(holder) {
   const items = [];
   for (let i = 0; i < 34; i++) {
     const m = new THREE.Mesh(i % 2 ? leafGeo : bean, i % 2 ? leafMat : beanMat);
-    m.position.set(2 + hash(i, 1) * 26, (hash(i, 2) - 0.5) * 36, (hash(i, 3) - 0.7) * 20); // right side, away from text
+    const x = document.documentElement.classList.contains('mobile') ? (hash(i, 1) - 0.5) * 16 : 2 + hash(i, 1) * 26;
+    m.position.set(x, (hash(i, 2) - 0.5) * 36, (hash(i, 3) - 0.7) * 20); // desktop: right side, away from text
     m.rotation.set(hash(i, 4) * 6, hash(i, 5) * 6, 0);
     m.userData = { speed: 0.6 + hash(i, 6) * 1.2, spin: (hash(i, 7) - 0.5) * 0.8 };
     scene.add(m);
