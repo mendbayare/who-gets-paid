@@ -324,7 +324,7 @@
         <li class="fragment"><b>Research:</b> when coffee prices rise, less coca grows where coffee can grow</li>
         <li class="fragment"><b>Example:</b> 5,000+ families in Cauca swapped coca for coffee</li>
       </ul>
-      <p class="fragment" style="margin-top:0.6em;font-weight:800">When legal crops pay, farmers choose them.</p>
+      <p class="fragment" style="margin-top:0.6em;font-weight:800">When legal crops pay, <em>many</em> farmers choose them.</p>
     </div>
   </div>
   <div class="src">Mongabay (2023); Bosker &amp; De Vries-Robbé, Erasmus Univ.; Caficauca co-op</div>
@@ -334,7 +334,7 @@
 <p><b>CLICK 1:</b> "When coca crashed, some farmers moved to coffee and cacao."</p>
 <p><b>CLICK 2:</b> "Research suggests that when coffee prices rise, less coca grows in places where coffee can grow."</p>
 <p><b>CLICK 3:</b> "For example, a co-op in Cauca says over 5,000 families swapped coca for coffee."</p>
-<p><b>CLICK 4:</b> "So when legal crops pay, farmers choose them."</p>
+<p><b>CLICK 4:</b> "So when legal crops pay, many farmers choose them."</p>
 <p>BACKUP: arabica about $4.38/lb in Oct 2025 vs $1 to 2 for years. Colombian farm price about 3.1M pesos per 125 kg in early 2025, +70% vs 2024 (FNC); cost about 1.5M. Coca paste fell 40%+ in 2023 (WOLA). Careful: not a mass switch, coca still grew in 2024. Dube and Vargas found no clear switching at town level, so say "research suggests".</p>
   </aside>
 </section>
@@ -382,12 +382,13 @@
 <!-- 12. Close -->
 <section data-three="floaters">
   <p class="question">Higher prices were luck.<br>Farmers need a <em>system</em>.</p>
-  <p class="question fragment" style="margin-top:0.4em">Then coffee can beat coca.</p>
+  <p class="question fragment" style="margin-top:0.4em">Then coffee has a real chance<br>to beat coca.</p>
   <p class="fragment muted" style="margin-top:1.4em">Next time you buy a coffee: who got paid?<br>Thank you. Questions?</p>
   <aside class="notes">
 <p><b>~30 sec</b></p>
 <p>SAY: "Higher prices were luck. Farmers need a system."</p>
-<p><b>CLICK 1:</b> "Then coffee can beat coca."</p>
+<p><b>CLICK 1:</b> "Then coffee has a real chance to beat coca."</p>
+<p>"Of course, this isn't the whole story. Armed groups and demand in rich countries matter too. But from the farmer's side, legal crops need to pay, reliably."</p>
 <p><b>CLICK 2:</b> "So next time you buy a coffee, ask yourself: who got paid? Thank you. Any questions?"</p>
   </aside>
 </section>
@@ -733,8 +734,8 @@ function globeBuild(scene, camera, redraw) {
 
   const up = new THREE.Vector3(0, 1, 0);
   const anchor = (lat, lon) => { const g = new THREE.Group(); g.quaternion.setFromUnitVectors(up, toVec(lat, lon)); spin.add(g); return g; };
-  // drought (too little rain + heat): a hot low-poly sun over Brazil and Vietnam, dry brown ground below
-  const sunMats = [mat({ color: '#f5a623', emissive: '#f5a623', emissiveIntensity: 0.5, transparent: true }), mat({ color: '#a0703c', transparent: true })];
+  // drought (too little rain + heat): a hot low-poly sun over Brazil and Vietnam
+  const sunMats = [mat({ color: '#f5a623', emissive: '#f5a623', emissiveIntensity: 0.5, transparent: true })];
   const suns = [];
   [[-12, -50], [14, 108]].forEach(([lat, lon]) => {
     const g = anchor(lat, lon), sun = new THREE.Group();
@@ -747,9 +748,7 @@ function globeBuild(scene, camera, redraw) {
       sun.add(ray);
     }
     sun.position.y = R + 3.2;
-    const dry = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.15, 7), sunMats[1]);
-    dry.position.y = R + 0.05;
-    g.add(sun, dry);
+    g.add(sun);
     suns.push(sun);
   });
   const colombia = anchor(4.5, -74);
