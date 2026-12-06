@@ -351,13 +351,16 @@
       <p class="fragment muted" style="margin-top:0.6em">In 2026 prices dropped again.</p>
       <p class="fragment" style="margin-top:1em;font-weight:800">You can't build a life, or a peace plan, on another country's weather.</p>
     </div>
-    <div id="globe3d" class="three-box" style="height:540px" role="img" aria-label="Low-poly globe: a hot sun, with Brazil and Vietnam dried out brown, then a coin drops on Colombia."></div>
+    <div>
+      <div id="globe3d" class="three-box" style="height:500px" role="img" aria-label="Low-poly globe: piles of coffee beans in Brazil and Vietnam shrink (bad harvest), then a coin drops on Colombia."></div>
+      <div class="legend"><span><i style="background:#6f4a2f"></i>coffee beans: drought → fewer</span></div>
+    </div>
   </div>
   <aside class="notes">
 <p><b>~1 min</b></p>
-<p>SAY: "But why did coffee go up? Brazil and Vietnam, which grow over half of the world's coffee, had bad harvests: drought, too little rain and too much heat." (globe: hot sun, Brazil and Vietnam dried out)</p>
+<p>SAY: "But why did coffee go up? Brazil and Vietnam, which grow over half of the world's coffee, had bad harvests: drought, too little rain and too much heat." (globe: coffee beans in Brazil and Vietnam shrink = bad harvest)</p>
 <p><b>CLICK 1:</b> "So Colombian farmers had a great year because another country had a bad one." (globe turns to Colombia, coin drops)</p>
-<p><b>CLICK 2:</b> "And in 2026, prices dropped again." (sun fades, land recovers, coin shrinks)</p>
+<p><b>CLICK 2:</b> "And in 2026, prices dropped again." (beans refill, coin shrinks)</p>
 <p><b>CLICK 3:</b> "You can't build a life, or a peace plan, on another country's weather."</p>
 <p>BACKUP: drought and heat in 2024. In 2026 Brazil expects a record harvest; price fell to about $2.39 in June 2026.</p>
   </aside>
@@ -479,6 +482,7 @@ const bounce = x => {
   if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375;
   return n * (x -= 2.625 / d) * x + 0.984375;
 };
+const beanGeo = (() => { const g = new THREE.SphereGeometry(1, 10, 8); g.scale(1, 0.72, 0.55); return g; })();
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
 
 // the speaker view (S) loads two extra copies of the deck with ?receiver: skip 3D there,
@@ -711,7 +715,7 @@ function flipBuild(scene, camera) {
   };
 }
 
-/* ---------- slide 10: low-poly globe, drought sun + dry Brazil and Vietnam, coin on Colombia ---------- */
+/* ---------- slide 10: low-poly globe, shrinking coffee-bean piles in Brazil + Vietnam, coin on Colombia ---------- */
 function globeBuild(scene, camera, redraw) {
   camera.position.set(0, 0, 34);
   camera.lookAt(0, 0, 0);
@@ -745,24 +749,25 @@ function globeBuild(scene, camera, redraw) {
 
   const up = new THREE.Vector3(0, 1, 0);
   const anchor = (lat, lon) => { const g = new THREE.Group(); g.quaternion.setFromUnitVectors(up, toVec(lat, lon)); spin.add(g); return g; };
-  // drought (too little rain + heat): ONE sun in the sky beside the globe (doesn't spin with it),
-  // and dry brown patches on Brazil and Vietnam showing where it hit
-  const sunMats = [mat({ color: '#f5a623', emissive: '#f5a623', emissiveIntensity: 0.5, transparent: true }), mat({ color: '#a0703c', transparent: true })];
-  const sun = new THREE.Group();
-  sun.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.8, 0), sunMats[0]));
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2, dir = new THREE.Vector3(Math.cos(a), Math.sin(a), 0);
-    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.4, 4), sunMats[0]);
-    ray.quaternion.setFromUnitVectors(up, dir);
-    ray.position.copy(dir).multiplyScalar(2.9);
-    sun.add(ray);
-  }
-  sun.position.set(8, 8, 0); // top-right of the globe
-  scene.add(sun);
-  [[-12, -50], [14, 108]].forEach(([lat, lon]) => {
-    const dry = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.15, 7), sunMats[1]);
-    dry.position.y = R + 0.05;
-    anchor(lat, lon).add(dry);
+  // bad harvest = fewer coffee beans: a pile on Brazil and Vietnam shrinks from 6 beans to 2,
+  // then refills when harvests recover (level 2). Piles face the camera so they read as piles.
+  const pileBeanMat = mat({ color: '#6f4a2f', roughness: 0.5 });
+  const slots = [[-1.25, 0], [0, 0], [1.25, 0], [-0.62, 1], [0.62, 1], [0, 2]]; // rows of 3, 2, 1
+  const piles = [[-12, -50], [14, 108]].map(([lat, lon]) => {
+    const pin = new THREE.Object3D(), pile = new THREE.Group();
+    pin.position.y = R + 0.6;
+    anchor(lat, lon).add(pin);
+    const beans = slots.map(([x, row], i) => {
+      const b = new THREE.Mesh(beanGeo, pileBeanMat);
+      b.position.set(x, row * 0.8, 0);
+      b.rotation.z = (hash(i, lat) - 0.5) * 0.9; // a little messy, like a real pile
+      b.userData.s = 0.62;
+      pile.add(b);
+      return b;
+    });
+    pile.scale.setScalar(1.3);
+    scene.add(pile);
+    return { pin, pile, beans };
   });
   const colombia = anchor(4.5, -74);
   const pin = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.8, 5), mat({ color: css('--coffee') }));
@@ -774,7 +779,8 @@ function globeBuild(scene, camera, redraw) {
   coinSpin.add(coin);
   colombia.add(pin, coinSpin);
 
-  let lat = -12, lon = -50, coinStart = null, drought = 1, coinSize = 1;
+  let lat = -12, lon = -50, coinStart = null, harvest = 6, coinSize = 1;
+  const pileOffset = new THREE.Vector3(0, 0.4, 1.5);
   return (dt, level, t) => {
     // level 0: look at Brazil, then Vietnam, and back; level 1+: Colombia (Brazil still in view)
     const [tLat, tLon] = level >= 1 ? [2, -66] : Math.floor(t / 3.5) % 2 ? [14, 108] : [-12, -50];
@@ -783,10 +789,14 @@ function globeBuild(scene, camera, redraw) {
     lat += (tLat - lat) * f;
     spin.rotation.y = (-90 - lon) * D2R;
     tilt.rotation.x = lat * D2R;
-    // suns spin and pulse; the drought ends when harvests recover and prices drop again (level 2)
-    sun.rotation.z = t * 0.4; sun.scale.setScalar(1 + Math.sin(t * 3) * 0.05);
-    drought += ((level >= 2 ? 0 : 1) - drought) * f;
-    sunMats.forEach(m => { m.opacity = drought; });
+    // harvest: 6 beans shrink to 2 (bad harvest), refill to 6 when prices drop again in 2026
+    const target = level >= 2 || (!still && t < 0.8) ? 6 : 2;
+    harvest = still ? target : t <= dt ? 6 : harvest + (target - harvest) * Math.min(1, dt * 1.5);
+    scene.updateMatrixWorld();
+    for (const p of piles) {
+      p.pin.getWorldPosition(p.pile.position).add(pileOffset);
+      p.beans.forEach((s, i) => s.scale.setScalar(s.userData.s * (smooth(harvest - i) || 1e-4))); // top bean goes first
+    }
     // the coin drops on Colombia, then shrinks when prices fall again
     if (level < 1) coinStart = null; else if (coinStart === null) coinStart = t;
     const age = coinStart === null ? -1 : still ? 99 : t - coinStart - 0.9;
@@ -806,14 +816,13 @@ function floatersScene(holder) {
   addLights(scene);
   const camera = new THREE.PerspectiveCamera(50, 1, 1, 200);
   camera.position.z = 32;
-  const bean = new THREE.SphereGeometry(1, 10, 8); bean.scale(1, 0.72, 0.55);
   const shape = new THREE.Shape();
   shape.moveTo(0, -1.5); shape.quadraticCurveTo(1, 0, 0, 1.5); shape.quadraticCurveTo(-1, 0, 0, -1.5);
   const leafGeo = new THREE.ShapeGeometry(shape, 6);
   const beanMat = mat({ color: '#6f4a2f', roughness: 0.5 }), leafMat = mat({ color: css('--coca'), side: THREE.DoubleSide });
   const items = [];
   for (let i = 0; i < 34; i++) {
-    const m = new THREE.Mesh(i % 2 ? leafGeo : bean, i % 2 ? leafMat : beanMat);
+    const m = new THREE.Mesh(i % 2 ? leafGeo : beanGeo, i % 2 ? leafMat : beanMat);
     const x = document.documentElement.classList.contains('mobile') ? (hash(i, 1) - 0.5) * 16 : 2 + hash(i, 1) * 26;
     m.position.set(x, (hash(i, 2) - 0.5) * 36, (hash(i, 3) - 0.7) * 20); // desktop: right side, away from text
     m.rotation.set(hash(i, 4) * 6, hash(i, 5) * 6, 0);
@@ -856,7 +865,7 @@ const scenes = {
   flip: slideScene($('flip3d'), flipBuild),
   globe: slideScene($('globe3d'), globeBuild),
 };
-const exportLevel = { globe: 1 }; // PDF frame: Colombia + dry Brazil + the sun in view
+const exportLevel = { globe: 1 }; // PDF frame: Colombia + Brazil's small bean pile in view
 const allShown = exporting || document.documentElement.classList.contains('mobile'); // no click steps
 const level = kind => allShown ? exportLevel[kind] ?? 99 : (Reveal.getIndices().f ?? -1) + 1;
 function onSlide(slide) {
