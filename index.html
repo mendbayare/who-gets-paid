@@ -4,26 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who Gets Paid?</title>
+<script>if (location.search.includes('present')) document.documentElement.classList.add('present');</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Catppuccin Latte, darkened for a blurry projector (all text >= 4.3:1, body 14:1) */
+  /* Catppuccin Latte (original) */
   :root {
     --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
-    --surface0: #ccd0da; --overlay: #555870;
-    --text: #1f2030; --subtext: #3b3d52;
-    --coffee: #c2410c;  /* peach, darkened */
-    --coca: #2b7a1c;    /* green, darkened */
-    --gold: #a5620a;    /* yellow, darkened */
+    --surface0: #ccd0da; --overlay: #8c8fa1;
+    --text: #4c4f69; --subtext: #6c6f85;
+    --coffee: #fe640b;  /* peach */
+    --coca: #40a02b;    /* green */
+    --gold: #df8e1d;    /* yellow */
+    --mauve: #8839ef; --red: #d20f39; --blue: #1e66f5;
+    --weight: 400; --kicker-size: 0.6em; --kicker-weight: 400; --src-size: 0.5em;
+  }
+  /* ?present: darkened for a blurry projector (all text >= 4.3:1, body 14:1) */
+  :root.present {
+    --overlay: #555870; --text: #1f2030; --subtext: #3b3d52;
+    --coffee: #c2410c; --coca: #2b7a1c; --gold: #a5620a;
     --mauve: #6d28d9; --red: #b00c30; --blue: #1d4ed8;
+    --weight: 500; --kicker-size: 0.7em; --kicker-weight: 700; --src-size: 0.58em;
   }
   html, body, .reveal-viewport { background: var(--base) !important; }
   /* ?export: show every fragment, for the PDF screenshots */
   .export .reveal .fragment { opacity: 1 !important; visibility: visible !important; }
 
-  .reveal { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: 500; color: var(--text); }
+  .reveal { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; font-weight: var(--weight); color: var(--text); }
   .reveal .slides { text-align: left; }
   .reveal h1, .reveal h2, .reveal h3 {
     font-family: inherit; color: var(--text); text-transform: none;
@@ -37,8 +46,8 @@
   .reveal ul li::before { content: "→"; color: var(--mauve); margin-left: -1.2em; width: 1.2em; display: inline-block; }
   .reveal li { margin: 0.4em 0; }
   .reveal a { color: var(--blue); }
-  .src { position: absolute; bottom: -1.4em; left: 0; color: var(--overlay); font-size: 0.58em; }
-  .kicker { font-size: 0.7em; font-weight: 700; color: var(--overlay); margin-bottom: 0.8em; }
+  .src { position: absolute; bottom: -1.4em; left: 0; color: var(--overlay); font-size: var(--src-size); }
+  .kicker { font-size: var(--kicker-size); font-weight: var(--kicker-weight); color: var(--overlay); margin-bottom: 0.8em; }
   .kicker::before { content: "// "; }
   .coffee { color: var(--coffee); }
   .coca { color: var(--coca); }
