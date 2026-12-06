@@ -446,7 +446,11 @@ const bounce = x => {
 };
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
 
+// the speaker view (S) loads two extra copies of the deck with ?receiver: skip 3D there,
+// so they don't use up the browser's WebGL contexts (~16) and kill the main screen's
+const receiver = location.search.includes('receiver');
 function makeRenderer(parent) {
+  if (receiver) return null;
   try {
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: exporting });
     r.setClearColor(0x000000, 0);
@@ -476,8 +480,11 @@ function loop(step) {
 }
 
 // a 3D scene living inside one slide. build(scene, camera, redraw) returns update(dt, level, t)
+let shared; // one WebGL context for every in-slide scene
 function slideScene(el, build, fov = 40) {
-  const renderer = el && makeRenderer(el);
+  if (!el || receiver) return null;
+  shared ??= makeRenderer(el);
+  const renderer = shared;
   if (!renderer) return null;
   const scene = new THREE.Scene();
   addLights(scene);
@@ -487,8 +494,8 @@ function slideScene(el, build, fov = 40) {
   const update = build(scene, camera, redraw);
   l = loop(dt => { t += dt; update(dt, level, t); renderer.render(scene, camera); });
   const resize = () => {
-    if (!el.clientWidth) return;
-    if (active) requestAnimationFrame(redraw); // setSize clears the canvas
+    if (!active || !el.clientWidth) return; // the shared canvas belongs to the active slide only
+    requestAnimationFrame(redraw); // setSize clears the canvas
     renderer.setPixelRatio(Math.min(2.5, devicePixelRatio * (Reveal.getScale() || 1)) * (ps2 ? 0.3 : 1));
     renderer.setSize(el.clientWidth, el.clientHeight, false);
     Object.assign(renderer.domElement.style, { width: '100%', height: '100%' });
@@ -497,7 +504,12 @@ function slideScene(el, build, fov = 40) {
   };
   resize();
   const c = {
-    setActive(on) { active = on; if (on) { t = 0; resize(); l.start(); } else l.stop(); },
+    setActive(on) {
+      active = on;
+      if (!on) return l.stop();
+      el.appendChild(renderer.domElement);
+      t = 0; resize(); l.start();
+    },
     setLevel(n) { level = n; if (still) l.start(); },
     resize,
   };
