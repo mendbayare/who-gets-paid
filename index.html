@@ -79,6 +79,17 @@
   .question em { color: var(--coffee); font-style: normal; }
   .up { color: var(--coca); } .down { color: var(--red); }
 
+  /* slide 7 tiles: big icon/number + a few words */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-top: 0.6em; }
+  .tile { text-align: center; padding: 1.8em 0.8em; }
+  .tile svg { width: 200px; height: 200px; display: block; margin: 0 auto 0.5em; }
+  .tile-num { font-size: 5.2em; font-weight: 800; color: var(--red); line-height: 200px; margin-bottom: 0.1em; letter-spacing: -0.04em; }
+  .reveal .tile p { font-size: 1.1em; margin: 0; }
+  .mobile .tiles { grid-template-columns: 1fr; gap: 0.6em; }
+  .mobile .tile { padding: 0.8em; }
+  .mobile .tile svg { width: 110px; height: 110px; }
+  .mobile .tile-num { font-size: 3.4em; line-height: 110px; }
+
   /* 3D: Andes slide + floating beans/leaves behind title & close */
   .andes-grid { display: grid; grid-template-columns: 1fr 560px; gap: 1.5em; align-items: center; }
   #andes { width: 100%; height: 470px; }
@@ -250,17 +261,27 @@
   <div class="kicker">the catch</div>
   <h2>Easy money. Dangerous life.</h2>
   <p>Coca is illegal, so:</p>
-  <ul>
-    <li class="fragment"><b>Armed groups</b> control who plants, buys and sells</li>
-    <li class="fragment">The government can <b>spray or destroy</b> your crop</li>
-    <li class="fragment">Community leaders who speak up get <b>threatened or killed</b></li>
-  </ul>
+  <div class="tiles">
+    <div class="card tile fragment">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M40 54V40a20 20 0 0 1 40 0v14"/><rect x="28" y="54" width="64" height="50" rx="9"/><path d="M60 74v12"/></g></svg>
+      <p><b>Armed groups</b><br>control the trade</p>
+    </div>
+    <div class="card tile fragment">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 106C18 86 18 34 60 14c42 20 42 72 0 92Z" fill="var(--coca)"/><path d="M60 104V28" stroke="var(--mantle)" stroke-width="4"/><path d="M22 22l76 76M98 22l-76 76" stroke="var(--red)" stroke-width="9" stroke-linecap="round"/></svg>
+      <p><b>Crops</b><br>sprayed or destroyed</p>
+    </div>
+    <div class="card tile fragment">
+      <div class="tile-num">200+</div>
+      <p><b>community leaders</b><br>killed</p>
+    </div>
+  </div>
+  <div class="src">Leaders killed in crop-substitution regions since 2016: UN figures via InSight Crime</div>
   <aside class="notes">
 <p><b>~1 min</b></p>
 <p>SAY: "But there's a catch. Coca is illegal, so..."</p>
 <p><b>CLICK 1:</b> "Armed groups control who plants, buys and sells."</p>
 <p><b>CLICK 2:</b> "The government can spray or destroy your crop."</p>
-<p><b>CLICK 3:</b> "And community leaders who speak up get threatened or killed."</p>
+<p><b>CLICK 3:</b> "And community leaders who speak up get threatened or killed. More than 200 since 2016."</p>
 <p>"So coca is easy money, but a dangerous life."</p>
 <p>BACKUP: over 200 leaders killed in crop substitution regions since the 2016 peace deal (UN figures via InSight Crime). Dube and Vargas (2013): when coffee prices fell, violence went up in coffee towns.</p>
   </aside>
