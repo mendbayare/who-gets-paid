@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets Paid?</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Catppuccin Latte */
+  :root {
+    --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
+    --surface0: #ccd0da; --overlay: #8c8fa1;
+    --text: #4c4f69; --subtext: #6c6f85;
+    --coffee: #fe640b;  /* peach */
+    --coca: #40a02b;    /* green */
+    --gold: #df8e1d;    /* yellow */
+    --mauve: #8839ef; --red: #d20f39; --blue: #1e66f5;
+  }
+  html, body, .reveal-viewport { background: var(--base) !important; }
+  /* ?export: show every fragment, for the PDF screenshots */
+  .export .reveal .fragment { opacity: 1 !important; visibility: visible !important; }
+
+  .reveal { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; color: var(--text); }
+  .reveal .slides { text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: inherit; color: var(--text); text-transform: none;
+    letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.5em;
+  }
+  .reveal h1 { font-size: 2.6em; font-weight: 800; }
+  .reveal h2 { font-size: 1.55em; font-weight: 800; }
+  .reveal h3 { font-size: 1em; font-weight: 700; }
+  .reveal p, .reveal li { line-height: 1.5; }
+  .reveal ul { margin-left: 1.1em; list-style: none; }
+  .reveal ul li::before { content: "→"; color: var(--mauve); margin-left: -1.2em; width: 1.2em; display: inline-block; }
+  .reveal li { margin: 0.4em 0; }
+  .reveal a { color: var(--blue); }
+  .src { position: absolute; bottom: -1.4em; left: 0; color: var(--overlay); font-size: 0.5em; }
+  .kicker { font-size: 0.6em; color: var(--overlay); margin-bottom: 0.8em; }
+  .kicker::before { content: "// "; }
+  .coffee { color: var(--coffee); }
+  .coca { color: var(--coca); }
+  .gold { color: var(--gold); }
+  .muted { color: var(--subtext); }
+  .big { font-size: 3.6em; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+  .card { background: var(--mantle); border: 1px solid var(--crust); border-radius: 12px; padding: 0.9em 1.1em; }
+  .card h3 { margin-bottom: 0.3em; }
+  .card p, .card li { font-size: 0.82em; }
+
+  /* terminal block */
+  .term { background: var(--mantle); border: 1px solid var(--crust); border-radius: 12px; padding: 1em 1.3em; font-size: 1.05em; line-height: 1.7; }
+  .term .p { color: var(--mauve); }
+  .term .s { color: var(--coca); }
+  .term .s2 { color: var(--coffee); font-weight: 800; }
+
+  /* photo slides */
+  .photo { display: grid; grid-template-columns: 540px 1fr; gap: 2em; align-items: center; }
+  .photo img { width: 100%; border-radius: 12px; display: block; margin: 0; box-shadow: 0 6px 24px rgba(76,79,105,.18); }
+  .spec { font-size: 0.72em; color: var(--subtext); line-height: 1.7; margin: 0.6em 0 1em; }
+  .spec b { color: var(--text); }
+  .qr { display: flex; align-items: center; gap: 0.8em; margin-top: 1em; font-size: 0.55em; }
+  .reveal .qr img { width: 170px; height: 170px; border-radius: 8px; margin: 0; box-shadow: none; }
+
+  /* share bars */
+  .share { margin: 1.2em 0; }
+  .share .name { font-size: 0.8em; font-weight: 700; margin-bottom: 0.3em; }
+  .share .track { height: 56px; background: var(--crust); border-radius: 10px; overflow: hidden; }
+  .share .fill { height: 100%; }
+  .share .note { font-size: 0.7em; color: var(--subtext); margin-top: 0.3em; }
+
+  .question { font-size: 1.45em; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+  .question em { color: var(--coffee); font-style: normal; }
+  .up { color: var(--coca); } .down { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1. Title -->
+<section>
+  <div class="kicker">drug policy, cartels &amp; political violence · 2026-12-07</div>
+  <h1>Who Gets Paid?</h1>
+  <p style="font-size:1.1em">Colombia's <span class="coffee">coffee</span>, <span class="coca">coca</span>,<br>and the farmers in between</p>
+  <aside class="notes">Intro: who I am. SWE student, coffee lover.</aside>
+</section>
+
+<!-- 2. Hook: the Andes -->
+<section>
+  <div class="kicker">quick recap from class</div>
+  <p>We learned that <span class="coca">coca</span> grows in the <b>Andes</b>.</p>
+  <p>Do you know what <b>else</b> grows there?</p>
+  <div class="term" style="margin-top:1em">
+    <div><span class="p">&gt;</span> andes.crops()</div>
+    <div class="fragment">[ <span class="s">'coca'</span>, <span class="s2">'coffee'</span> ]</div>
+  </div>
+  <p class="fragment" style="margin-top:1em">Same mountains. Often the same farmers.<br><span class="muted">Colombia is #1 in the world for coca, and top 3 for coffee.</span></p>
+  <aside class="notes">Pause, let people guess. Then: coffeeee. Backup: coca 253k ha in 2023, about 2/3 of the world (UNODC). Coffee 12.8M bags 2024/25 (USDA).</aside>
+</section>
+
+<!-- 3. My coffee in Japan -->
+<section>
+  <div class="photo">
+    <img src="img/glitch-coffee.jpg" alt="Pour-over coffee at Glitch Coffee, Japan, with a card reading Colombia Huila, El Diviso, Ombligon, 1700m">
+    <div>
+      <div class="kicker">my coffee, Glitch Coffee, Japan</div>
+      <div class="spec">
+        origin&nbsp;&nbsp;&nbsp;&nbsp;<b>Colombia · Huila</b><br>
+        farm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>El Diviso</b><br>
+        altitude&nbsp;&nbsp;<b>1,700 m</b> <span class="muted">← the Andes</span>
+      </div>
+      <div class="big gold">¥1,200</div>
+      <p style="margin-top:0.2em">≈ <b>₩11,000</b> for one cup</p>
+      <p class="fragment" style="margin-top:1em;font-size:1.1em">How much reached the farmer?<br><span class="coffee">Maybe around ₩1,000.</span></p>
+    </div>
+  </div>
+  <aside class="notes">Ask the class to guess first. ₩1,000 is a rough estimate: farmers usually get about 7–15% of the retail price (Univ. of Melbourne).</aside>
+</section>
+
+<!-- 4. Hoffmann -->
+<section>
+  <div class="kicker">even the coffee world is asking</div>
+  <div class="photo">
+    <img src="img/hoffmann.jpg" alt="James Hoffmann sitting on a mountainside">
+    <div>
+      <h2 style="font-size:1.2em">"How Do I Tell The Truth About Coffee Producers?"</h2>
+      <p class="muted" style="font-size:0.75em">James Hoffmann · coffee YouTuber,<br>2007 World Barista Champion</p>
+      <div class="qr">
+        <img src="img/hoffmann-qr.svg" alt="QR code linking to the video">
+        <a href="https://youtu.be/AOnMAk5lBkg">youtu.be/AOnMAk5lBkg</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Both farmers get a tiny share -->
+<section>
+  <div class="kicker">who gets paid</div>
+  <h2>Out of everything we pay,<br>the farmer gets…</h2>
+  <div class="share">
+    <div class="name coffee">☕ coffee farmer</div>
+    <div class="track"><div class="fill" style="width:10%;background:var(--coffee)"></div></div>
+    <div class="note">about <b>1 in 10</b></div>
+  </div>
+  <div class="share fragment">
+    <div class="name coca">🌿 coca farmer</div>
+    <div class="track"><div class="fill" style="width:0.7%;background:var(--coca)"></div></div>
+    <div class="note">less than <b>1 in 100</b></div>
+  </div>
+  <p class="fragment" style="margin-top:0.6em;font-weight:800">The money goes to whoever is closest to the buyer.</p>
+  <aside class="notes">Coffee: 7–15% of retail price (Univ. of Melbourne). In the 1970s it was about 20% (Fairtrade). Cocaine: about $800/kg at the farm vs about $122,000/kg on US streets (Foreign Policy / UNODC, c. 2007). The biggest jumps happen at borders, where the risk is.</aside>
+</section>
+
+<!-- 6. But coca pays more -->
+<section>
+  <div class="kicker">think like a farmer</div>
+  <h2>But coca has usually paid more</h2>
+  <div class="cols" style="align-items:center">
+    <div>
+      <div class="big coca">~3×</div>
+      <p class="muted" style="font-size:0.8em">more money than coffee,<br>from the same land</p>
+    </div>
+    <div class="card">
+      <h3 class="coca">and it's easier</h3>
+      <ul>
+        <li>The buyer comes to your farm</li>
+        <li>Paid in cash</li>
+        <li>Harvest every few months</li>
+        <li>Light, easy to carry on bad roads</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Less than 1% of a very expensive product is still more money than 10% of a cheap one. UNODC 2014: coca leaf about $5,500 per hectare per year; coffee/cacao about $1,000–2,000 (CoHA). Old numbers, so say "usually".</aside>
+</section>
+
+<!-- 7. The cost -->
+<section>
+  <div class="kicker">the catch</div>
+  <h2>Easy money. Dangerous life.</h2>
+  <p>Coca is illegal, so:</p>
+  <ul>
+    <li class="fragment"><b>Armed groups</b> control who plants, buys and sells</li>
+    <li class="fragment">The government can <b>spray or destroy</b> your crop</li>
+    <li class="fragment">Community leaders who speak up get <b>threatened or killed</b></li>
+  </ul>
+  <aside class="notes">Over 200 leaders killed in crop substitution regions since the 2016 peace deal (UN figures via InSight Crime). Research (Dube &amp; Vargas 2013): when coffee prices fell, violence went up in coffee towns.</aside>
+</section>
+
+<!-- 8. Government's answer -->
+<section>
+  <div class="kicker">the government's answer</div>
+  <h2>"Switch to coffee"</h2>
+  <p style="font-size:0.9em">The 2016 peace deal promised farmers money and help to replace coca with legal crops.</p>
+  <div class="cols" style="margin-top:0.8em">
+    <div class="card"><div class="big gold" style="font-size:2.2em">99,097</div><p>families signed up</p></div>
+    <div class="card fragment"><div class="big" style="font-size:2.2em;color:var(--red)">40,000+</div><p>never got a single payment</p></div>
+  </div>
+  <p class="fragment" style="margin-top:1em;font-weight:800">And even if they switch, coffee pays less.</p>
+  <aside class="notes">Program name: PNIS. 94% of families kept their side of the deal. By end of 2020 only about 1% got the full payments (WOLA).</aside>
+</section>
+
+<!-- 9. Plot twist -->
+<section>
+  <div class="kicker">plot twist: 2023–2025</div>
+  <h2>Then the prices flipped</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 class="coffee">☕ coffee <span class="up">↑</span></h3>
+      <p>Record high in 2025, about <b>2× the usual price</b></p>
+    </div>
+    <div class="card">
+      <h3 class="coca">🌿 coca <span class="down">↓</span></h3>
+      <p>Prices <b>crashed</b> in 2023, buyers stopped coming</p>
+    </div>
+  </div>
+  <ul style="margin-top:0.8em;font-size:0.85em">
+    <li class="fragment">When coca crashed, some farmers moved to <b>coffee and cacao</b></li>
+    <li class="fragment"><b>Research:</b> when coffee prices rise, less coca grows where coffee can grow</li>
+    <li class="fragment"><b>Example:</b> 5,000+ families in Cauca swapped coca for coffee</li>
+  </ul>
+  <p class="fragment" style="margin-top:0.6em;font-weight:800">When legal crops pay, farmers choose them.</p>
+  <div class="src">Mongabay (2023); Bosker &amp; De Vries-Robbé, Erasmus Univ.; Caficauca co-op</div>
+  <aside class="notes">Arabica hit about $4.38/lb in Oct 2025, vs about $1–2 for years. Colombian farm price about 3.1M pesos per load in early 2025, +70% vs 2024 (FNC); cost about 1.5M. Coca paste fell 40%+ in 2023 (WOLA). Research = Bosker &amp; De Vries-Robbé: small rural areas suited to coffee grow less coca when coffee prices rise. Caficauca: coffee co-op in Cauca, 5,000+ families (their own figure). Also 2025: about 4,000 families in Cauca joined a government buyout (AFP). Careful: not a mass switch, coca area still grew in 2024. Not all research agrees: Dube &amp; Vargas found no clear coffee→coca switching at town level. Say "research suggests".</aside>
+</section>
+
+<!-- 10. Luck -->
+<section>
+  <div class="kicker">but why did coffee go up?</div>
+  <p class="question">Brazil and Vietnam had <em>bad harvests</em>.</p>
+  <p class="fragment" style="margin-top:0.6em;font-size:1.1em">Colombian farmers had a great year<br>because <b>another country had a bad one</b>.</p>
+  <p class="fragment muted" style="margin-top:0.6em">In 2026 prices dropped again.</p>
+  <p class="fragment" style="margin-top:1em;font-weight:800;font-size:1.1em">You can't build a life, or a peace plan,<br>on another country's weather.</p>
+  <aside class="notes">Brazil + Vietnam grow over half the world's coffee. Drought and heat in 2024. 2026: Brazil expects a record harvest, price fell to about $2.39 in June.</aside>
+</section>
+
+<!-- 11. Build a system -->
+<section>
+  <div class="kicker">so what would help?</div>
+  <h2>A system, not luck</h2>
+  <ul>
+    <li class="fragment"><b>Stable prices</b>: a guaranteed minimum price, so one bad year doesn't ruin a farmer</li>
+    <li class="fragment"><b>Keep more value at home</b>: quality coffee sold direct, like <span class="coffee">my cup from El Diviso</span></li>
+    <li class="fragment"><b>Roads and kept promises</b>: so legal crops can reach buyers, and switching is worth it</li>
+  </ul>
+  <aside class="notes">Examples: Fairtrade minimum price; Colombia's coffee price stabilization fund (FEPCafé). Specialty cafés like Glitch pay a premium for named farms.</aside>
+</section>
+
+<!-- 12. Close -->
+<section>
+  <p class="question">Higher prices were luck.<br>Farmers need a <em>system</em>.</p>
+  <p class="question fragment" style="margin-top:0.4em">Then coffee can beat coca.</p>
+  <p class="fragment muted" style="margin-top:1.4em">Next time you buy a coffee: who got paid?<br>Thank you. Questions?</p>
+</section>
+
+<!-- 13. Sources -->
+<section style="font-size:0.6em">
+  <h2 style="font-size:2em">Sources</h2>
+  <ul>
+    <li>UNODC &amp; Government of Colombia, coca cultivation surveys (2014, 2023)</li>
+    <li>USDA FAS, Coffee: World Markets and Trade (2024/25)</li>
+    <li>University of Melbourne, Pursuit: "How much of your $6 coffee actually reaches the farmer?"</li>
+    <li>Foreign Policy, "Prime Numbers: Doped" (2009), using UNODC price data</li>
+    <li>Council on Hemispheric Affairs, "Despite Peace, Colombian Coca is here to Stay"</li>
+    <li>InSight Crime, "A Death Foretold: Colombia's Crop Substitution Program"</li>
+    <li>WOLA (2021), "A Long Way to Go"; WOLA (2023), Colombia's collapsing coca markets</li>
+    <li>Federación Nacional de Cafeteros, monthly reports (2025)</li>
+    <li>Bosker, M. &amp; De Vries-Robbé, Erasmus University, "Legal commodity price shocks and coca substitution in Colombia"</li>
+    <li>Sustainable Harvest, "Caficauca, the Co-op in Colombia Helping Farmers Replace Coca with Coffee"; Mongabay (2023)</li>
+    <li>Dube, O. &amp; Vargas, J. F. (2013), <i>Review of Economic Studies</i>, 80(4)</li>
+    <li>James Hoffmann, "How Do I Tell The Truth About Coffee Producers?", YouTube</li>
+  </ul>
+</section>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+  const exporting = location.search.includes('export');
+  if (exporting) document.documentElement.classList.add('export');
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.06,
+    hash: true, transition: exporting ? 'none' : 'fade',
+    controls: !exporting, progress: !exporting,
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
