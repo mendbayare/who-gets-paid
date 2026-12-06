@@ -89,6 +89,10 @@
   #andes { width: 100%; height: 470px; }
   .legend { display: flex; gap: 1.4em; justify-content: center; font-size: 0.75em; font-weight: 700; }
   .legend i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 0.4em; vertical-align: -0.05em; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: center; }
+  .three-box { width: 100%; height: 420px; }
+  .legend2 { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 0.72em; font-weight: 700; line-height: 1.35; }
+  .ps2 canvas { image-rendering: pixelated; }
   #bg3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
   #bg3d.on { opacity: 1; }
 </style>
@@ -163,32 +167,35 @@
   </div>
 </section>
 
-<!-- 5. Both farmers get a tiny share -->
-<section>
+<!-- 5. Both farmers get a tiny share (3D coin stacks) -->
+<section data-three="share">
   <div class="kicker">who gets paid</div>
-  <h2>Out of everything we pay,<br>the farmer gets…</h2>
-  <div class="share">
-    <div class="name coffee">☕ coffee farmer</div>
-    <div class="track"><div class="fill" style="width:10%;background:var(--coffee)"></div></div>
-    <div class="note">about <b>1 in 10</b></div>
+  <div class="split">
+    <div>
+      <h2>Out of everything we pay,<br>the farmer gets…</h2>
+      <p style="font-size:0.85em">Each stack is the full price.<br>The farmer gets the <b>bottom coin</b>.</p>
+      <p class="fragment" data-fragment-index="1" style="margin-top:1em;font-weight:800">The money goes to whoever is closest to the buyer.</p>
+    </div>
+    <div>
+      <div id="share3d" class="three-box" role="img" aria-label="Two coin stacks of the same height. Coffee: 10 coins, the farmer gets the bottom one. Coca: 100 thin coins, the farmer gets the bottom one."></div>
+      <div class="legend2">
+        <span class="coffee">☕ coffee farmer<br>about 1 in 10</span>
+        <span class="coca fragment" data-fragment-index="0">🌿 coca farmer<br>under 1 in 100</span>
+      </div>
+    </div>
   </div>
-  <div class="share fragment">
-    <div class="name coca">🌿 coca farmer</div>
-    <div class="track"><div class="fill" style="width:0.7%;background:var(--coca)"></div></div>
-    <div class="note">less than <b>1 in 100</b></div>
-  </div>
-  <p class="fragment" style="margin-top:0.6em;font-weight:800">The money goes to whoever is closest to the buyer.</p>
   <aside class="notes">Coffee: 7–15% of retail price (Univ. of Melbourne). In the 1970s it was about 20% (Fairtrade). Cocaine: about $800/kg at the farm vs about $122,000/kg on US streets (Foreign Policy / UNODC, c. 2007). The biggest jumps happen at borders, where the risk is.</aside>
 </section>
 
-<!-- 6. But coca pays more -->
-<section>
+<!-- 6. But coca pays more (3D coin piles) -->
+<section data-three="pay">
   <div class="kicker">think like a farmer</div>
   <h2>But coca has usually paid more</h2>
-  <div class="cols" style="align-items:center">
+  <div class="split">
     <div>
-      <div class="big coca">~3×</div>
-      <p class="muted" style="font-size:0.8em">more money than coffee,<br>from the same land</p>
+      <div id="pay3d" class="three-box" style="height:360px" role="img" aria-label="Two coin piles of yearly money from the same land: coffee is a short pile, coca is about three times taller."></div>
+      <div class="legend2"><span class="coffee">☕ coffee</span><span class="coca">🌿 coca: <b>~3×</b></span></div>
+      <p class="muted" style="font-size:0.7em;text-align:center;margin:0.3em 0 0">money per year, from the same land</p>
     </div>
     <div class="card">
       <h3 class="coca">and it's easier</h3>
@@ -229,37 +236,43 @@
   <aside class="notes">Program name: PNIS. 94% of families kept their side of the deal. By end of 2020 only about 1% got the full payments (WOLA).</aside>
 </section>
 
-<!-- 9. Plot twist -->
-<section>
+<!-- 9. Plot twist (3D price pillars) -->
+<section data-three="flip">
   <div class="kicker">plot twist: 2023–2025</div>
   <h2>Then the prices flipped</h2>
-  <div class="cols">
-    <div class="card">
-      <h3 class="coffee">☕ coffee <span class="up">↑</span></h3>
-      <p>Record high in 2025, about <b>2× the usual price</b></p>
+  <div class="split">
+    <div>
+      <div id="flip3d" class="three-box" style="height:340px" role="img" aria-label="Two price pillars: the coffee pillar rises to a record while the coca pillar sinks."></div>
+      <div class="legend2">
+        <span class="coffee">☕ coffee <span class="up">↑</span><br>record high, 2025</span>
+        <span class="coca">🌿 coca <span class="down">↓</span><br>crashed, 2023</span>
+      </div>
     </div>
-    <div class="card">
-      <h3 class="coca">🌿 coca <span class="down">↓</span></h3>
-      <p>Prices <b>crashed</b> in 2023, buyers stopped coming</p>
+    <div>
+      <ul style="font-size:0.85em">
+        <li class="fragment">When coca crashed, some farmers moved to <b>coffee and cacao</b></li>
+        <li class="fragment"><b>Research:</b> when coffee prices rise, less coca grows where coffee can grow</li>
+        <li class="fragment"><b>Example:</b> 5,000+ families in Cauca swapped coca for coffee</li>
+      </ul>
+      <p class="fragment" style="margin-top:0.6em;font-weight:800">When legal crops pay, farmers choose them.</p>
     </div>
   </div>
-  <ul style="margin-top:0.8em;font-size:0.85em">
-    <li class="fragment">When coca crashed, some farmers moved to <b>coffee and cacao</b></li>
-    <li class="fragment"><b>Research:</b> when coffee prices rise, less coca grows where coffee can grow</li>
-    <li class="fragment"><b>Example:</b> 5,000+ families in Cauca swapped coca for coffee</li>
-  </ul>
-  <p class="fragment" style="margin-top:0.6em;font-weight:800">When legal crops pay, farmers choose them.</p>
   <div class="src">Mongabay (2023); Bosker &amp; De Vries-Robbé, Erasmus Univ.; Caficauca co-op</div>
   <aside class="notes">Arabica hit about $4.38/lb in Oct 2025, vs about $1–2 for years. Colombian farm price about 3.1M pesos per load in early 2025, +70% vs 2024 (FNC); cost about 1.5M. Coca paste fell 40%+ in 2023 (WOLA). Research = Bosker &amp; De Vries-Robbé: small rural areas suited to coffee grow less coca when coffee prices rise. Caficauca: coffee co-op in Cauca, 5,000+ families (their own figure). Also 2025: about 4,000 families in Cauca joined a government buyout (AFP). Careful: not a mass switch, coca area still grew in 2024. Not all research agrees: Dube &amp; Vargas found no clear coffee→coca switching at town level. Say "research suggests".</aside>
 </section>
 
-<!-- 10. Luck -->
-<section>
-  <div class="kicker">but why did coffee go up?</div>
-  <p class="question">Brazil and Vietnam had <em>bad harvests</em>.</p>
-  <p class="fragment" style="margin-top:0.6em;font-size:1.1em">Colombian farmers had a great year<br>because <b>another country had a bad one</b>.</p>
-  <p class="fragment muted" style="margin-top:0.6em">In 2026 prices dropped again.</p>
-  <p class="fragment" style="margin-top:1em;font-weight:800;font-size:1.1em">You can't build a life, or a peace plan,<br>on another country's weather.</p>
+<!-- 10. Luck (3D globe) -->
+<section data-three="globe">
+  <div class="split">
+    <div>
+      <div class="kicker">but why did coffee go up?</div>
+      <p class="question">Brazil and Vietnam had <em>bad harvests</em>.</p>
+      <p class="fragment" style="margin-top:0.6em">Colombian farmers had a great year because <b>another country had a bad one</b>.</p>
+      <p class="fragment muted" style="margin-top:0.6em">In 2026 prices dropped again.</p>
+      <p class="fragment" style="margin-top:1em;font-weight:800">You can't build a life, or a peace plan, on another country's weather.</p>
+    </div>
+    <div id="globe3d" class="three-box" style="height:540px" role="img" aria-label="Low-poly globe: storm clouds over Brazil and Vietnam, then a coin drops on Colombia."></div>
+  </div>
   <aside class="notes">Brazil + Vietnam grow over half the world's coffee. Drought and heat in 2024. 2026: Brazil expects a record harvest, price fell to about $2.39 in June.</aside>
 </section>
 
@@ -321,12 +334,36 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const exporting = location.search.includes('export');
 const still = exporting || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const GOLD = '#e5b23a', GREY = '#9ca0b0', D2R = Math.PI / 180;
 
-function makeRenderer(canvasParent) {
+/* ---------- PS2 look: press X (or ?ps2). Wobbly snapped vertices + low-res pixelated canvas ---------- */
+THREE.ShaderChunk.project_vertex += `
+#ifdef PS2
+  gl_Position.xy = floor(gl_Position.xy / gl_Position.w * vec2(90.0, 68.0)) / vec2(90.0, 68.0) * gl_Position.w;
+#endif`;
+let ps2 = location.search.includes('ps2');
+const mats = [], controllers = [];
+const mat = opts => { const m = new THREE.MeshStandardMaterial({ flatShading: true, roughness: 0.8, ...opts }); mats.push(m); return m; };
+const coinMat = extra => mat({ color: GOLD, metalness: 0.3, roughness: 0.45, ...extra });
+
+/* ---------- shared helpers ---------- */
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const backOut = x => { x = clamp01(x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
+const bounce = x => {
+  x = clamp01(x); const n = 7.5625, d = 2.75;
+  if (x < 1 / d) return n * x * x;
+  if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75;
+  if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375;
+  return n * (x -= 2.625 / d) * x + 0.984375;
+};
+function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+
+function makeRenderer(parent) {
   try {
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: exporting });
     r.setClearColor(0x000000, 0);
-    canvasParent.appendChild(r.domElement);
+    parent.appendChild(r.domElement);
     return r;
   } catch { return null; } // no WebGL: slides still work, just without 3D
 }
@@ -336,7 +373,12 @@ function addLights(scene) {
   sun.position.set(30, 50, 20);
   scene.add(sun);
 }
-// rAF loop that only runs while its slide is showing
+function addGround(scene, r = 15) {
+  const g = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.6, 10), mat({ color: '#dce0e8' }));
+  g.position.y = -0.3;
+  scene.add(g);
+}
+// rAF loop that only runs while its slide is showing; in still mode, draws one finished frame
 function loop(step) {
   let id = 0, last = 0;
   const tick = t => { step(Math.max(0, Math.min(0.05, (t - last) / 1000 || 0))); last = t; id = requestAnimationFrame(tick); };
@@ -346,8 +388,37 @@ function loop(step) {
   };
 }
 
-/* ---------- A: Andes terrain ---------- */
-function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+// a 3D scene living inside one slide. build(scene, camera, redraw) returns update(dt, level, t)
+function slideScene(el, build, fov = 40) {
+  const renderer = el && makeRenderer(el);
+  if (!renderer) return null;
+  const scene = new THREE.Scene();
+  addLights(scene);
+  const camera = new THREE.PerspectiveCamera(fov, 1, 0.5, 500);
+  let level = 0, active = false, t = 0, l;
+  const redraw = () => active && l.start();
+  const update = build(scene, camera, redraw);
+  l = loop(dt => { t += dt; update(dt, level, t); renderer.render(scene, camera); });
+  const resize = () => {
+    if (!el.clientWidth) return;
+    if (active) requestAnimationFrame(redraw); // setSize clears the canvas
+    renderer.setPixelRatio(Math.min(2.5, devicePixelRatio * (Reveal.getScale() || 1)) * (ps2 ? 0.3 : 1));
+    renderer.setSize(el.clientWidth, el.clientHeight, false);
+    Object.assign(renderer.domElement.style, { width: '100%', height: '100%' });
+    camera.aspect = el.clientWidth / el.clientHeight;
+    camera.updateProjectionMatrix();
+  };
+  resize();
+  const c = {
+    setActive(on) { active = on; if (on) { t = 0; resize(); l.start(); } else l.stop(); },
+    setLevel(n) { level = n; if (still) l.start(); },
+    resize,
+  };
+  controllers.push(c);
+  return c;
+}
+
+/* ---------- slide 2: the Andes ---------- */
 function noise(x, y) {
   const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
   const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
@@ -356,60 +427,46 @@ function noise(x, y) {
 }
 function fbm(x, y) { let s = 0, a = 0.5, f = 1; for (let i = 0; i < 5; i++) { s += a * noise(x * f, y * f); f *= 2; a *= 0.5; } return s; }
 const MAX_H = 26;
-// a north-south ridge (the Andes) with rough peaks
-const island = (x, z) => { const t = Math.min(1, Math.max(0, (44 - Math.hypot(x, z)) / 14)); return t * t * (3 - 2 * t); };
+const island = (x, z) => smooth((44 - Math.hypot(x, z)) / 14);
+// a north-south ridge with rough peaks, fading out to a round island
 const height = (x, z) => island(x, z) * (Math.exp(-(x * x) / 260) * 22 * (0.45 + fbm(x * 0.07 + 3, z * 0.07)) + fbm(x * 0.2, z * 0.2) * 2.5);
 
-function andesScene(el) {
-  const renderer = makeRenderer(el);
-  if (!renderer) return { setActive() {}, setLevel() {}, resize() {} };
-  const scene = new THREE.Scene();
-  addLights(scene);
-  const camera = new THREE.PerspectiveCamera(40, 1, 1, 500);
-
-  // low-poly terrain, coloured by altitude (reads well on a blurry projector)
-  // round island so no square edges show; earthy colours so green leaves + orange coffee pop
-  let geo = new THREE.PlaneGeometry(92, 92, 72, 72).toNonIndexed();
-  geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
+function andesBuild(scene, camera) {
+  const grid = new THREE.PlaneGeometry(92, 92, 72, 72).toNonIndexed();
+  grid.rotateX(-Math.PI / 2);
+  const pos = grid.attributes.position, keep = [], colors = [];
   for (let i = 0; i < pos.count; i++) pos.setY(i, height(pos.getX(i), pos.getZ(i)));
-  // drop triangles outside the island
-  const keep = [];
+  // earthy altitude bands so the green leaves and orange coffee pop
+  const bands = [[0.1, '#d8c9a3'], [0.5, '#b8ae84'], [0.72, '#9ca0b0'], [1, '#ffffff']];
   for (let i = 0; i < pos.count; i += 3) {
     const cx = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3, cz = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
-    if (Math.hypot(cx, cz) < 44) for (let k = 0; k < 3; k++) keep.push(pos.getX(i + k), pos.getY(i + k), pos.getZ(i + k));
-  }
-  geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3));
-  const colors = [], bands = [[0.1, '#d8c9a3'], [0.5, '#b8ae84'], [0.72, '#9ca0b0'], [1, '#ffffff']];
-  const pts = geo.attributes.position;
-  for (let i = 0; i < pts.count; i += 3) {
-    const t = (pts.getY(i) + pts.getY(i + 1) + pts.getY(i + 2)) / 3 / MAX_H;
+    if (Math.hypot(cx, cz) >= 44) continue; // round island, no square edges
+    const t = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3 / MAX_H;
     const c = new THREE.Color(bands.find(([max]) => t <= max)?.[1] ?? '#ffffff');
-    for (let k = 0; k < 3; k++) colors.push(c.r, c.g, c.b);
+    for (let k = 0; k < 3; k++) { keep.push(pos.getX(i + k), pos.getY(i + k), pos.getZ(i + k)); colors.push(c.r, c.g, c.b); }
   }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geo.computeVertexNormals();
-  scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 })));
+  scene.add(new THREE.Mesh(geo, mat({ vertexColors: true, roughness: 1 })));
 
-  // crop markers on the slopes; the two altitude bands overlap = "same mountains"
-  function crop(color, geom, [lo, hi], seed, count = 90) {
-    const mesh = new THREE.InstancedMesh(geom, new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.6 }), count);
+  // crop markers; the two altitude bands overlap = "same mountains"
+  function crop(color, g, [lo, hi], seed, count = 90) {
+    const mesh = new THREE.InstancedMesh(g, mat({ color, roughness: 0.6 }), count);
     const spots = [];
     for (let n = 0; spots.length < count && n < 20000; n++) {
       const x = (hash(n, seed) - 0.5) * 70, z = (hash(seed, n) - 0.5) * 70, y = height(x, z);
       if (y / MAX_H > lo && y / MAX_H < hi) spots.push({ x, y, z, delay: hash(n * 3, seed), rot: hash(n, n) * 6.28 });
     }
     mesh.count = spots.length;
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), e = new THREE.Euler();
     let shown = 0;
     mesh.grow = (target, dt) => {
       shown += Math.sign(target - shown) * Math.min(Math.abs(target - shown), dt * 1.2);
       spots.forEach((o, i) => {
-        const k = Math.max(0, Math.min(1, shown * 2 - o.delay));
-        const e = k * k * (3 - 2 * k);
-        q.setFromEuler(new THREE.Euler(0, o.rot, 0));
-        mesh.setMatrixAt(i, m.compose(p.set(o.x, o.y + 0.6, o.z), q, s.setScalar(e || 1e-4)));
+        q.setFromEuler(e.set(0, o.rot, 0));
+        mesh.setMatrixAt(i, m.compose(p.set(o.x, o.y + 0.6, o.z), q, s.setScalar(smooth(shown * 2 - o.delay) || 1e-4)));
       });
       mesh.instanceMatrix.needsUpdate = true;
     };
@@ -417,96 +474,279 @@ function andesScene(el) {
     return mesh;
   }
   const leaf = new THREE.SphereGeometry(1.4, 6, 4); leaf.scale(1, 0.4, 0.6);
-  const cherry = new THREE.SphereGeometry(0.85, 8, 6);
   const coca = crop(css('--coca'), leaf, [0.14, 0.5], 7);
-  const coffee = crop(css('--coffee'), cherry, [0.3, 0.62], 13);
+  const coffee = crop(css('--coffee'), new THREE.SphereGeometry(0.85, 8, 6), [0.3, 0.62], 13);
 
-  let level = 0, angle = 0.6, radius = 95, active = false;
-  const resize = () => {
-    if (active) requestAnimationFrame(() => l.start()); // setSize clears the canvas: redraw
-    renderer.setPixelRatio(Math.min(2.5, devicePixelRatio * (Reveal.getScale() || 1)));
-    renderer.setSize(el.clientWidth, el.clientHeight, false);
-    renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
-    camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix();
-  };
-  const l = loop(dt => {
+  let angle = 0.6, radius = 112;
+  return (dt, level) => {
     angle += dt * 0.12;
     radius += ((level >= 2 ? 92 : 112) - radius) * Math.min(1, dt * 1.5);
     camera.position.set(Math.cos(angle) * radius, radius * 0.55, Math.sin(angle) * radius);
     camera.lookAt(0, 6, 0);
     coca.grow(1, 10); // coca is there from the start
     coffee.grow(level >= 1 ? 1 : 0, dt);
-    renderer.render(scene, camera);
-  });
-  resize();
-  return {
-    setActive(on) { active = on; on ? (resize(), l.start()) : l.stop(); },
-    setLevel(n) { level = n; if (still) l.start(); },
-    resize,
   };
 }
 
-/* ---------- C: floating coffee beans + coca leaves ---------- */
-function floatersScene(canvasHolder) {
-  const renderer = makeRenderer(canvasHolder);
+/* ---------- slide 5: coin stacks, the farmer gets the bottom coin ---------- */
+function shareBuild(scene, camera) {
+  addGround(scene, 14);
+  const gold = new THREE.Color(GOLD), grey = new THREE.Color(GREY);
+  // both stacks are the same height (= the full price): coffee 10 coins, coca 100 thin coins
+  const stacks = [[-6.5, 10, css('--coffee')], [6.5, 100, css('--coca')]].map(([x, n, color]) => {
+    const h = 12 / n, restMat = coinMat({ transparent: true }), farmerMat = coinMat();
+    const rest = new THREE.InstancedMesh(new THREE.CylinderGeometry(3, 3, h * 0.82, 12), restMat, n - 1);
+    const m = new THREE.Matrix4();
+    for (let i = 1; i < n; i++) rest.setMatrixAt(i - 1, m.makeTranslation(0, h * (i + 0.5), 0));
+    // the farmer's coin is a little wider so even the thin coca one shows
+    const farmer = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, Math.max(h * 0.82, 0.18), 12), farmerMat);
+    farmer.position.y = h * 0.5;
+    const g = new THREE.Group();
+    g.position.x = x;
+    g.add(rest, farmer);
+    scene.add(g);
+    return { g, rest, restMat, farmerMat, color: new THREE.Color(color), start: null };
+  });
+  return (dt, level, t) => {
+    camera.position.set(Math.sin(t * 0.4) * 5, 11, 35);
+    camera.lookAt(0, 6.5, 0);
+    stacks.forEach((s, i) => {
+      const on = i === 0 || level >= 1;
+      if (!on) s.start = null; else if (s.start === null) s.start = t;
+      const age = s.start === null ? -1 : still ? 99 : t - s.start;
+      s.g.visible = age >= 0;
+      s.g.scale.y = Math.max(0.001, backOut(age / 0.8));     // stack grows up
+      const k = smooth((age - 1.1) / 0.9);                    // then everyone else's share greys out
+      s.restMat.color.copy(gold).lerp(grey, k);
+      s.restMat.opacity = 1 - 0.7 * k;
+      s.rest.position.y = k * 1.2;                            // and lifts away from the farmer
+      s.farmerMat.color.copy(gold).lerp(s.color, k);
+    });
+  };
+}
+
+/* ---------- slide 6: coin piles, coca ~3x coffee ---------- */
+function payBuild(scene, camera) {
+  addGround(scene, 13);
+  const geo = new THREE.CylinderGeometry(2.6, 2.6, 0.75, 12), m = coinMat();
+  const coins = [];
+  [[-5.5, 4], [5.5, 12]].forEach(([x, n]) => {
+    for (let i = 0; i < n; i++) {
+      const c = new THREE.Mesh(geo, m);
+      c.userData = { x: x + (hash(i, x) - 0.5) * 0.5, z: (hash(x, i) - 0.5) * 0.5, y: 0.38 + i * 0.8, delay: 0.3 + i * 0.13 };
+      c.rotation.y = hash(i, i + x) * 6;
+      scene.add(c);
+      coins.push(c);
+    }
+  });
+  return (dt, level, t) => {
+    camera.position.set(Math.sin(t * 0.4) * 4, 9, 26);
+    camera.lookAt(0, 4, 0);
+    for (const c of coins) {
+      const { x, y, z, delay } = c.userData, k = still ? 1 : clamp01((t - delay) / 0.45);
+      c.visible = still || t > delay;
+      c.position.set(x, y + (1 - bounce(k)) * 14, z); // drop in, one by one
+    }
+  };
+}
+
+/* ---------- slide 9: price pillars flip ---------- */
+function flipBuild(scene, camera) {
+  addGround(scene, 12);
+  const pillar = (x, color) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 1, 6), mat({ color })); p.position.x = x; scene.add(p); return p; };
+  const coffeeP = pillar(-5, css('--coffee')), cocaP = pillar(5, css('--coca'));
+  const cherries = new THREE.Group();
+  [[-0.6, 0, 0], [0.6, 0, 0.3], [0, 0.8, -0.2]].forEach(([x, y, z]) => {
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0), mat({ color: '#d20f39' }));
+    s.position.set(x, y, z);
+    cherries.add(s);
+  });
+  const leafGeo = new THREE.SphereGeometry(1.8, 6, 4); leafGeo.scale(1, 0.3, 0.6);
+  const leaf = new THREE.Mesh(leafGeo, mat({ color: '#1f6f16' }));
+  scene.add(cherries, leaf);
+  const before = [3, 9], after = [11, 2.5]; // [coffee, coca] price heights
+  return (dt, level, t) => {
+    camera.position.set(Math.sin(t * 0.4) * 4, 10, 28);
+    camera.lookAt(0, 5, 0);
+    const k = still ? 1 : backOut((t - 0.9) / 1.4);
+    const hc = before[0] + (after[0] - before[0]) * k, hk = before[1] + (after[1] - before[1]) * k;
+    coffeeP.scale.y = hc; coffeeP.position.y = hc / 2;
+    cocaP.scale.y = hk; cocaP.position.y = hk / 2;
+    cherries.position.set(-5, hc + 0.9, 0); cherries.rotation.y = t * 0.8;
+    leaf.position.set(5, hk + 0.6, 0); leaf.rotation.y = t * 0.8;
+  };
+}
+
+/* ---------- slide 10: low-poly globe, storms over Brazil + Vietnam, coin on Colombia ---------- */
+function globeBuild(scene, camera, redraw) {
+  camera.position.set(0, 0, 34);
+  camera.lookAt(0, 0, 0);
+  const R = 10, tilt = new THREE.Group(), spin = new THREE.Group();
+  tilt.add(spin);
+  scene.add(tilt);
+  const toVec = (lat, lon, r = 1) => new THREE.Vector3(r * Math.cos(lat * D2R) * Math.cos(lon * D2R), r * Math.sin(lat * D2R), -r * Math.cos(lat * D2R) * Math.sin(lon * D2R));
+
+  const geo = new THREE.IcosahedronGeometry(R, 7), pos = geo.attributes.position;
+  const col = new Float32Array(pos.count * 3), landC = new THREE.Color('#b8ae84');
+  for (let i = 0; i < pos.count; i++) new THREE.Color('#5b9bd5').toArray(col, i * 3);
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  spin.add(new THREE.Mesh(geo, mat({ vertexColors: true, roughness: 0.9 })));
+  // continents from Natural Earth (world-atlas), one colour per triangle = low-poly coastlines
+  Promise.all([
+    import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+    import('https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/+esm'),
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r => r.json()),
+  ]).then(([{ feature }, { geoContains }, topo]) => {
+    const land = feature(topo, topo.objects.land), v = new THREE.Vector3(), w = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i += 3) {
+      v.set(0, 0, 0);
+      for (let k = 0; k < 3; k++) v.add(w.fromBufferAttribute(pos, i + k));
+      v.normalize();
+      if (geoContains(land, [Math.atan2(-v.z, v.x) / D2R, Math.asin(v.y) / D2R]))
+        for (let k = 0; k < 3; k++) landC.toArray(col, (i + k) * 3);
+    }
+    geo.attributes.color.needsUpdate = true;
+    redraw();
+  }).catch(() => {}); // offline: plain ocean globe
+
+  const up = new THREE.Vector3(0, 1, 0);
+  const anchor = (lat, lon) => { const g = new THREE.Group(); g.quaternion.setFromUnitVectors(up, toVec(lat, lon)); spin.add(g); return g; };
+  const stormMats = [mat({ color: '#6c6f85', transparent: true }), mat({ color: '#1e66f5', transparent: true })];
+  const drops = [];
+  [[-12, -50], [14, 108]].forEach(([lat, lon]) => {
+    const g = anchor(lat, lon);
+    [[-0.9, 0, 0, 1.1], [0.7, 0.2, 0.3, 1.3], [0, 0.6, -0.4, 1]].forEach(([x, y, z, s]) => {
+      const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), stormMats[0]);
+      puff.position.set(x, R + 2.6 + y, z);
+      g.add(puff);
+    });
+    for (let i = 0; i < 6; i++) {
+      const d = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.6, 0.14), stormMats[1]);
+      d.position.set((hash(i, lat) - 0.5) * 2.2, R + 1, (hash(lat, i) - 0.5) * 1.4);
+      d.userData.o = i / 6;
+      g.add(d);
+      drops.push(d);
+    }
+  });
+  const colombia = anchor(4.5, -74);
+  const pin = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.8, 5), mat({ color: css('--coffee') }));
+  pin.rotation.x = Math.PI;
+  pin.position.y = R + 0.9;
+  const coinSpin = new THREE.Group(), cm = coinMat({ transparent: true });
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.4, 12), cm);
+  coin.rotation.z = Math.PI / 2;
+  coinSpin.add(coin);
+  colombia.add(pin, coinSpin);
+
+  let lat = -12, lon = -50, coinStart = null, storm = 1, coinSize = 1;
+  return (dt, level, t) => {
+    // level 0: look at Brazil, then Vietnam, and back; level 1+: Colombia (Brazil still in view)
+    const [tLat, tLon] = level >= 1 ? [2, -66] : Math.floor(t / 3.5) % 2 ? [14, 108] : [-12, -50];
+    const f = still ? 1 : Math.min(1, dt * 2);
+    lon += (((tLon - lon + 540) % 360) - 180) * f;
+    lat += (tLat - lat) * f;
+    spin.rotation.y = (-90 - lon) * D2R;
+    tilt.rotation.x = lat * D2R;
+    // rain falls; storms clear when prices drop again (level 2)
+    for (const d of drops) d.position.y = R + 2.1 - ((t * 1.5 + d.userData.o) % 1) * 1.9;
+    storm += ((level >= 2 ? 0 : 1) - storm) * f;
+    stormMats.forEach(m => { m.opacity = storm; });
+    // the coin drops on Colombia, then shrinks when prices fall again
+    if (level < 1) coinStart = null; else if (coinStart === null) coinStart = t;
+    const age = coinStart === null ? -1 : still ? 99 : t - coinStart - 0.9;
+    coinSpin.visible = age > 0;
+    coinSpin.position.y = R + 3 + (1 - bounce(age / 0.6)) * 7;
+    coinSpin.rotation.y += dt * 2;
+    coinSize += ((level >= 2 ? 0.45 : 1) - coinSize) * f;
+    coinSpin.scale.setScalar(coinSize);
+  };
+}
+
+/* ---------- title + close: floating coffee beans and coca leaves ---------- */
+function floatersScene(holder) {
+  const renderer = makeRenderer(holder);
   if (!renderer) return { setActive() {} };
   const scene = new THREE.Scene();
   addLights(scene);
   const camera = new THREE.PerspectiveCamera(50, 1, 1, 200);
   camera.position.z = 32;
-
   const bean = new THREE.SphereGeometry(1, 10, 8); bean.scale(1, 0.72, 0.55);
   const shape = new THREE.Shape();
   shape.moveTo(0, -1.5); shape.quadraticCurveTo(1, 0, 0, 1.5); shape.quadraticCurveTo(-1, 0, 0, -1.5);
   const leafGeo = new THREE.ShapeGeometry(shape, 6);
-  const beanMat = new THREE.MeshStandardMaterial({ color: '#6f4a2f', flatShading: true, roughness: 0.5 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: css('--coca'), side: THREE.DoubleSide, flatShading: true });
-
+  const beanMat = mat({ color: '#6f4a2f', roughness: 0.5 }), leafMat = mat({ color: css('--coca'), side: THREE.DoubleSide });
   const items = [];
   for (let i = 0; i < 34; i++) {
     const m = new THREE.Mesh(i % 2 ? leafGeo : bean, i % 2 ? leafMat : beanMat);
-    // keep to the right side and edges, away from the text on the left
-    m.position.set(2 + hash(i, 1) * 26, (hash(i, 2) - 0.5) * 36, (hash(i, 3) - 0.7) * 20);
+    m.position.set(2 + hash(i, 1) * 26, (hash(i, 2) - 0.5) * 36, (hash(i, 3) - 0.7) * 20); // right side, away from text
     m.rotation.set(hash(i, 4) * 6, hash(i, 5) * 6, 0);
     m.userData = { speed: 0.6 + hash(i, 6) * 1.2, spin: (hash(i, 7) - 0.5) * 0.8 };
-    scene.add(m); items.push(m);
+    scene.add(m);
+    items.push(m);
   }
   let active = false;
-  const resize = () => {
-    if (active) requestAnimationFrame(() => l.start()); // setSize clears the canvas: redraw
-    renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-    renderer.setSize(innerWidth, innerHeight);
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  };
-  addEventListener('resize', resize); resize();
   const l = loop(dt => {
-    if (!still) for (const m of items) {
-      m.position.y += m.userData.speed * dt;
+    for (const m of items) {
+      m.position.y += m.userData.speed * dt * (still ? 0 : 1);
       if (m.position.y > 19) m.position.y = -19;
       m.rotation.x += m.userData.spin * dt; m.rotation.y += m.userData.spin * dt * 0.7;
     }
     renderer.render(scene, camera);
   });
-  return { setActive(on) { active = on; canvasHolder.classList.toggle('on', on); on ? l.start() : l.stop(); } };
+  const resize = () => {
+    if (active) requestAnimationFrame(() => l.start());
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio) * (ps2 ? 0.3 : 1));
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  };
+  addEventListener('resize', resize);
+  resize();
+  controllers.push({ resize });
+  return { setActive(on) { active = on; holder.classList.toggle('on', on); on ? l.start() : l.stop(); } };
 }
 
-const bgHolder = document.createElement('div');
-bgHolder.id = 'bg3d';
-document.body.prepend(bgHolder);
-const floaters = floatersScene(bgHolder);
-const andes = andesScene(document.getElementById('andes'));
-
-const level = () => exporting ? 2 : Reveal.getIndices().f + 1;
+/* ---------- wire scenes to slides ---------- */
+const holder = document.createElement('div');
+holder.id = 'bg3d';
+document.body.prepend(holder);
+const floaters = floatersScene(holder);
+const $ = id => document.getElementById(id);
+const scenes = {
+  andes: slideScene($('andes'), andesBuild),
+  share: slideScene($('share3d'), shareBuild),
+  pay: slideScene($('pay3d'), payBuild),
+  flip: slideScene($('flip3d'), flipBuild),
+  globe: slideScene($('globe3d'), globeBuild),
+};
+const exportLevel = { globe: 1 }; // PDF frame: Colombia + Brazil storm both in view
+const level = kind => exporting ? exportLevel[kind] ?? 99 : (Reveal.getIndices().f ?? -1) + 1;
 function onSlide(slide) {
   const kind = slide?.dataset.three;
   floaters.setActive(kind === 'floaters');
-  andes.setActive(kind === 'andes');
-  if (kind === 'andes') andes.setLevel(level());
+  for (const [k, c] of Object.entries(scenes)) if (k !== kind) c?.setActive(false);
+  scenes[kind]?.setActive(true);
+  scenes[kind]?.setLevel(level(kind));
 }
+const onFragment = () => { const k = Reveal.getCurrentSlide()?.dataset.three; scenes[k]?.setLevel(level(k)); };
 Reveal.on('slidechanged', e => onSlide(e.currentSlide));
-Reveal.on('fragmentshown', () => andes.setLevel(level()));
-Reveal.on('fragmenthidden', () => andes.setLevel(level()));
-Reveal.on('resize', () => andes.resize());
+Reveal.on('fragmentshown', onFragment);
+Reveal.on('fragmenthidden', onFragment);
+Reveal.on('resize', () => controllers.forEach(c => c.resize()));
+
+function setPs2(on) {
+  ps2 = on;
+  document.documentElement.classList.toggle('ps2', on);
+  for (const m of mats) {
+    m.defines = { ...m.defines };
+    if (on) m.defines.PS2 = ''; else delete m.defines.PS2;
+    m.needsUpdate = true;
+  }
+  controllers.forEach(c => c.resize());
+}
+Reveal.addKeyBinding({ keyCode: 88, key: 'X', description: 'Toggle PS2 look' }, () => setPs2(!ps2));
+if (ps2) setPs2(true);
+
 if (Reveal.isReady()) onSlide(Reveal.getCurrentSlide());
 else Reveal.on('ready', e => onSlide(e.currentSlide));
 </script>
