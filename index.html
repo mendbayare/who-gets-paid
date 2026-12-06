@@ -95,7 +95,6 @@
   .mobile .split, .mobile .cols, .mobile .andes-grid, .mobile .photo { grid-template-columns: 1fr; }
   .mobile .three-box, .mobile #andes { height: 380px !important; }
   .mobile #bg3d.on { opacity: 0.3; }
-  .reveal-scroll .scroll-page, .reveal-scroll .slide-background { background: transparent !important; }
 </style>
 </head>
 <body>
@@ -405,13 +404,15 @@
 <script>
   const exporting = location.search.includes('export');
   if (exporting) document.documentElement.classList.add('export');
-  // phones (portrait): taller, narrower slides + scroll view. ponytail: decided at load, rotate + reload to switch
+  // phones (portrait): phone-shaped slides, swipe like a carousel, no click steps (fragments all shown),
+  // page number in the corner. ponytail: decided at load, rotate + reload to switch
   const mobile = !exporting && innerWidth < 700 && innerHeight > innerWidth;
   if (mobile) document.documentElement.classList.add('mobile');
   Reveal.initialize({
-    width: mobile ? 600 : 1280, height: mobile ? 1100 : 720, margin: mobile ? 0.04 : 0.06,
-    ...(mobile && { view: 'scroll', scrollLayout: 'compact' }),
-    hash: true, transition: exporting ? 'none' : 'fade',
+    width: mobile ? 600 : 1280, height: mobile ? 1040 : 720, margin: mobile ? 0.04 : 0.06,
+    ...(mobile && { fragments: false, slideNumber: 'c/t', transitionSpeed: 'fast' }),
+    scrollActivationWidth: null, // reveal auto-switches phones (<435px) to scroll view: keep swipe slides
+    hash: true, transition: exporting ? 'none' : mobile ? 'slide' : 'fade',
     controls: !exporting, progress: !exporting,
     plugins: [RevealNotes]
   });
@@ -796,7 +797,7 @@ function floatersScene(holder) {
   });
   const resize = () => {
     if (active) requestAnimationFrame(() => l.start());
-    renderer.setPixelRatio(Math.min(2, devicePixelRatio) * (ps2 ? 0.3 : 1));
+    renderer.setPixelRatio(Math.min(document.documentElement.classList.contains('mobile') ? 1 : 2, devicePixelRatio) * (ps2 ? 0.3 : 1)); // faint bg on phones: 1x is plenty
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
@@ -821,7 +822,8 @@ const scenes = {
   globe: slideScene($('globe3d'), globeBuild),
 };
 const exportLevel = { globe: 1 }; // PDF frame: Colombia + Brazil storm both in view
-const level = kind => exporting ? exportLevel[kind] ?? 99 : (Reveal.getIndices().f ?? -1) + 1;
+const allShown = exporting || document.documentElement.classList.contains('mobile'); // no click steps
+const level = kind => allShown ? exportLevel[kind] ?? 99 : (Reveal.getIndices().f ?? -1) + 1;
 function onSlide(slide) {
   const kind = slide?.dataset.three;
   floaters.setActive(kind === 'floaters');
